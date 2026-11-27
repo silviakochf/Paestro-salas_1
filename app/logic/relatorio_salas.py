@@ -64,12 +64,15 @@ def _set_widths(ws, widths):
 def _serie_key(turma_nome: str):
     m_gt = re.match(r'^GT\s*(\d+)', turma_nome, re.IGNORECASE)
     if m_gt: return f"GT{m_gt.group(1)}"
+    if re.match(r'^\d+\s*[ºo°]?\s+\d+\s*[ºo°]', turma_nome):
+        return "MULTI"
     m_ano = re.match(r'^(\d+)', turma_nome)
     if m_ano: return m_ano.group(1)
     return turma_nome.split()[0] if turma_nome else "?"
 
 def _serie_label(serie_key: str):
     if serie_key.startswith("GT"): return f"GT {serie_key[2:]}"
+    if serie_key == "MULTI": return "MULTISSÉRIE"
     if serie_key.isdigit(): return f"{serie_key}º ANO"
     return serie_key
 
