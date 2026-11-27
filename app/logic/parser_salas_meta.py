@@ -115,7 +115,8 @@ def parse_salas_meta(html_content: str) -> dict:
                 if re.match(r'^SALA\s*\d+', s):
                     sala = spans[j].upper()
                     break
-            if sala:
+            # Turmas noturnas não entram na conferência de salas
+            if sala and turno != 'NOITE':
                 turmas.append({'turma': turma_nome, 'sala': sala, 'turno': turno})
         i += 1
 
